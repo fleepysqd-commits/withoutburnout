@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Информационный ресурс для выпускников 10–11 классов: как распознать эмоциональное выгорание во время подготовки к экзаменам и что с ним делать.">
+    <title>Без выгорания — поддержка выпускников в период подготовки к экзаменам</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='80'>🌿</text></svg>">
+    <style>
+/* ============ Tokens ============ */
+:root {
+    --bg: #f7f8fc;
+    --bg-alt: #eef3f1;
+    --surface: #ffffff;
+    --text: #1d2330;
+    --text-muted: #5a6072;
+    --primary: #5b8def;
+    --primary-dark: #3f6fd6;
+    --accent: #6fcf97;
+    --accent-dark: #44b378;
+    --warm: #ffb088;
+    --warm-dark: #f08a59;
+    --danger: #e26d6d;
+    --warn: #f0a85c;
+    --ok: #52c08e;
+    --border: #e3e8f0;
+    --shadow-sm: 0 1px 2px rgba(20, 30, 60, 0.05);
+    --shadow-md: 0 8px 24px rgba(20, 30, 60, 0.08);
+    --shadow-lg: 0 18px 48px rgba(20, 30, 60, 0.12);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --container: 1180px;
+    --transition: 0.25s ease;
+}
+
+/* ============ Reset / base ============ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    margin: 0;
+    font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+h1, h2, h3, h4 {
+    margin: 0 0 0.6em;
+    line-height: 1.2;
+    color: var(--text);
+}
+
+h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 700; letter-spacing: -0.015em; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p  { margin: 0 0 1em; }
+
+ul { margin: 0 0 1em; padding-left: 1.2em; }
+li { margin-bottom: 0.4em; }
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ============ Header ============ */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.82);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 24px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    color: var(--text);
+    font-size: 1.1rem;
+}
+
+.brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #d8efe4, #b9e4ff);
+    font-size: 1.2rem;
+}
+
+.main-nav .nav-list {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav a {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 6px 4px;
+    border-bottom: 2px solid transparent;
+    transition: color var(--transition), border-color var(--transition);
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--text);
+    border-bottom-color: var(--primary);
+}
+
+/* Test shake on invalid step */
+@keyframes test-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+.test-step.shake { animation: test-shake 0.36s ease; }
+
+.nav-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px;
+}
+.nav-toggle span {
+    width: 18px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform var(--transition), opacity var(--transition);
+}
+
+/* ============ Buttons ============ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-weight: 600;
+    font-size: 0.98rem;
+    text-align: center;
+    transition: transform var(--transition), background var(--transition),
+                color var(--transition), box-shadow var(--transition),
+                border-color var(--transition);
+    text-decoration: none;
+    line-height: 1;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(91, 141, 239, 0.35);
+}
+.btn-primary:hover {
+    background: var(--primary-dark);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+.btn-ghost:hover {
+    background: var(--surface);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none;
+}
+
+/* ============ Hero ============ */
+.hero {
+    padding: 64px 0 56px;
+    background: radial-gradient(circle at 20% 0%, #e2ecff 0, transparent 55%),
+                radial-gradient(circle at 95% 30%, #d6f5e4 0, transparent 50%),
+                var(--bg);
+}
+
+.hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+    text-align: center;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(91, 141, 239, 0.12);
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+}
+
+.hero-lead {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 680px;
+    margin: 0 auto 28px;
+}
+
+.hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+    justify-content: center;
+}
+
+.hero-bullets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, auto));
+    gap: 10px 18px;
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    justify-content: center;
+}
+.hero-bullets li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.97rem;
+}
+.hero-bullets li span {
+    width: 30px; height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Hero card */
+.hero-card {
+    position: relative;
+}
+.hero-card::before {
+    content: "";
+    position: absolute;
+    inset: -16px -16px -28px;
+    background: linear-gradient(135deg, rgba(91, 141, 239, 0.15), rgba(111, 207, 151, 0.18));
+    border-radius: 32px;
+    z-index: 0;
+    filter: blur(2px);
+}
+.hero-card-inner {
+    position: relative;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 28px 28px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.card-badge {
+    align-self: flex-start;
+    background: rgba(111, 207, 151, 0.15);
+    color: var(--accent-dark);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+.stat {
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 14px;
+}
+.stat:last-child { border-bottom: none; padding-bottom: 0; }
+.stat-num {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    letter-spacing: -0.02em;
+}
+.stat-suf {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-left: 2px;
+}
+.stat p {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* ============ Sections ============ */
+.section {
+    padding: 80px 0;
+}
+.section-alt {
+    background: var(--bg-alt);
+}
+.section-head {
+    max-width: 760px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+.section-eyebrow {
+    display: inline-block;
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+}
+.section-lead {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* ============ Three cards (about) ============ */
+.three-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+}
+.info-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    padding: 28px;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+.info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+.info-card.highlight {
+    background: linear-gradient(160deg, #fff, #fdf3ec);
+    border-color: rgba(255, 176, 136, 0.45);
+}
+.info-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+    background: rgba(91, 141, 239, 0.12);
+}
+.info-icon.tired { background: rgba(140, 167, 241, 0.18); }
+.info-icon.burnout { background: rgba(240, 138, 89, 0.16); }
+
+.callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+}
+.callout strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--primary-dark);
+}
+.callout-soft {
+    border-left-color: var(--accent);
+    background: linear-gradient(160deg, #fff, #f1faf3);
+    margin-top: 36px;
+}
+.callout-soft strong {
+    color: var(--accent-dark);
+}
+
+/* ============ Signs grid ============ */
+.signs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.signs-block {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+.signs-block h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.dot-1 { background: var(--primary); }
+.dot-2 { background: var(--accent); }
+.dot-3 { background: var(--warm); }
+.signs-block ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--text-muted);
+}
+.signs-block li {
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+/* ============ Causes ============ */
+.causes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+.cause {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    border: 1px solid var(--border);
+    text-align: left;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+.cause span {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5fc;
+}
+.cause p {
+    margin: 0;
+    font-size: 0.97rem;
+    color: var(--text);
+}
+
+/* ============ Prevention ============ */
+.prevention-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.prev-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+.prev-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+.prev-card h3 {
+    margin-bottom: 12px;
+}
+.prev-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text);
+}
+.prev-card li { margin-bottom: 8px; color: var(--text); }
+
+/* ============ Tools ============ */
+.tools-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.tool-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+.tool-card h3 { margin-bottom: 8px; }
+.tool-hint {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin: 12px 0 0;
+}
+
+/* Breathing */
+.breathing-stage {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 16px 0 8px;
+    background: linear-gradient(160deg, #eef4ff, #e9f9f0);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+.breathing-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff, #b9d8ff 70%, #5b8def);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1d2330;
+    font-weight: 700;
+    transition: transform 4s ease-in-out, background 1s ease;
+    box-shadow: 0 12px 30px rgba(91, 141, 239, 0.25);
+}
+.breathing-circle.inhale { transform: scale(1.55); }
+.breathing-circle.hold   { transform: scale(1.55); background: radial-gradient(circle at 30% 30%, #fff, #c5edd6 70%, #6fcf97);}
+.breathing-circle.exhale { transform: scale(0.85); background: radial-gradient(circle at 30% 30%, #fff, #ffd5bd 70%, #f08a59);}
+.breathing-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Pomodoro */
+.pomodoro-display {
+    font-size: 4rem;
+    font-weight: 800;
+    text-align: center;
+    margin: 16px 0 4px;
+    letter-spacing: -0.03em;
+    color: var(--primary-dark);
+    font-variant-numeric: tabular-nums;
+}
+.pomodoro-mode {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+.pomodoro-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Grounding */
+.ground-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+}
+.ground-list li {
+    padding: 10px 14px;
+    background: #f3f6fd;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+.ground-list b {
+    display: inline-block;
+    width: 22px;
+    color: var(--primary-dark);
+}
+
+/* Reframe */
+.reframe-card textarea {
+    width: 100%;
+    min-height: 90px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--text);
+    background: #f9fbff;
+    resize: vertical;
+    margin-bottom: 12px;
+    transition: border var(--transition), background var(--transition);
+}
+.reframe-card textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+}
+.reframe-output {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #eaf6ee;
+    border: 1px solid #cfead8;
+    color: #2c5740;
+}
+.reframe-output strong { color: var(--accent-dark); }
+
+/* ============ Test ============ */
+.test-card {
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    padding: 36px;
+    max-width: 720px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+}
+.test-progress {
+    background: #eef2f8;
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+.test-progress-bar {
+    height: 100%;
+    width: 14%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+.test-step-counter {
+    text-align: right;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+}
+.test-step h3 {
+    font-size: 1.2rem;
+    margin-bottom: 18px;
+}
+.test-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.test-options label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: #f5f8fd;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: background var(--transition), border var(--transition), transform var(--transition);
+    color: var(--text);
+}
+.test-options label:hover {
+    background: #eaf1fc;
+    border-color: var(--primary);
+}
+.test-options input[type="radio"] {
+    accent-color: var(--primary);
+    transform: scale(1.15);
+}
+.test-options input[type="radio"]:checked + * { color: var(--primary-dark); }
+.test-options label:has(input:checked) {
+    background: rgba(91, 141, 239, 0.12);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(91, 141, 239, 0.15);
+}
+.test-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* Result */
+.test-result {
+    margin-top: 8px;
+    padding-top: 10px;
+}
+.test-score-bar {
+    height: 14px;
+    background: #eef2f8;
+    border-radius: 999px;
+    margin: 12px 0 18px;
+    overflow: hidden;
+}
+.test-score-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--ok), var(--warn), var(--danger));
+    transition: width 0.7s ease;
+}
+.test-result ul { margin-top: 12px; padding-left: 18px; }
+.test-result-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 14px;}
+.test-disclaimer {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+/* ============ Research ============ */
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.chart-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+.chart-card canvas {
+    width: 100% !important;
+    max-height: 220px;
+}
+.chart-card h3 {
+    margin-bottom: 10px;
+}
+.chart-card p {
+    margin: 12px 0 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+/* ============ Help ============ */
+.help-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+.help-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    color: var(--text);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+a.help-card { display: block; }
+a.help-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); color: var(--text); }
+.help-number {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin: 4px 0 8px;
+    letter-spacing: 0.02em;
+}
+.help-meta {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 8px 0 0;
+}
+
+/* ============ Project ============ */
+.project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    padding: 36px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+.project-grid h3 { margin-top: 8px; color: var(--primary-dark); }
+.project-grid h3:first-child { margin-top: 0; }
+.bare-list {
+    list-style: none;
+    padding-left: 0;
+}
+.bare-list li {
+    padding: 6px 0 6px 24px;
+    position: relative;
+}
+.bare-list li::before {
+    content: "•";
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    color: var(--accent);
+    font-weight: 800;
+}
+
+/* ============ Footer ============ */
+.site-footer {
+    background: #18223a;
+    color: #cdd5e6;
+    padding: 56px 0 24px;
+    margin-top: 32px;
+}
+.site-footer h4 {
+    color: #fff;
+    margin-bottom: 14px;
+}
+.site-footer a { color: #cdd5e6; }
+.site-footer a:hover { color: #fff; }
+.brand-light { color: #fff; }
+.brand-light .brand-text { color: #fff; }
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 36px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.footer-grid p {
+    color: #98a3bd;
+    margin-top: 14px;
+    font-size: 0.95rem;
+    max-width: 380px;
+}
+.footer-author {
+    color: #ffffff !important;
+    font-weight: 600;
+    margin-top: 12px !important;
+    margin-bottom: 0 !important;
+    font-size: 1rem !important;
+}
+.footer-bottom {
+    padding-top: 18px;
+    text-align: center;
+    color: #7c89a6;
+    font-size: 0.88rem;
+}
+.bare-list.small li { padding: 4px 0; }
+.bare-list.small li::before { display: none; }
+
+/* ============ Responsive ============ */
+@media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .three-cards,
+    .signs-grid,
+    .prevention-grid,
+    .research-grid { grid-template-columns: repeat(2, 1fr); }
+    .causes-grid { grid-template-columns: repeat(2, 1fr); }
+    .help-grid { grid-template-columns: repeat(2, 1fr); }
+    .tools-grid { grid-template-columns: 1fr; }
+    .project-grid { grid-template-columns: 1fr; padding: 28px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 700px) {
+    .section { padding: 56px 0; }
+    .hero { padding: 48px 0 36px; }
+    .nav-toggle { display: inline-flex; }
+    .main-nav .nav-list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 20px 24px;
+        flex-direction: column;
+        gap: 14px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+        transform: translateY(-12px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--transition), transform var(--transition);
+    }
+    .main-nav .nav-list.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+    }
+    .three-cards,
+    .signs-grid,
+    .prevention-grid,
+    .research-grid,
+    .help-grid,
+    .causes-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .test-card { padding: 24px; }
+    .pomodoro-display { font-size: 3rem; }
+    .hero-bullets { grid-template-columns: 1fr; }
+}
+    </style>
+</head>
+    <header class="site-header" id="top">
+        <div class="container nav-row">
+            <a href="#top" class="brand">
+                <span class="brand-mark" aria-hidden="true">🌿</span>
+                <span class="brand-text">Без выгорания</span>
+            </a>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-list" id="navList">
+                    <li><a href="#about">О выгорании</a></li>
+                    <li><a href="#signs">Признаки</a></li>
+                    <li><a href="#causes">Причины</a></li>
+                    <li><a href="#prevention">Профилактика</a></li>
+                    <li><a href="#tools">Техники</a></li>
+                    <li><a href="#test">Тест</a></li>
+                    <li><a href="#help">Помощь</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <span class="hero-eyebrow">Проект «Профилактика выгорания у выпускников в период подготовки к экзаменам»</span>
+                    <h1>Сдай экзамены без эмоционального выгорания</h1>
+                    <p class="hero-lead">
+                        Постоянная усталость, тревога, апатия, потеря интереса к учёбе — это не «лень»
+                        и не «слабость». Это признаки выгорания. Здесь собраны проверенные способы
+                        распознать его и справиться, не теряя сил до экзаменов.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#test" class="btn btn-primary">Пройти тест на выгорание</a>
+                        <a href="#tools" class="btn btn-ghost">Техники самопомощи</a>
+                    </div>
+                    <ul class="hero-bullets" aria-label="Что вы найдёте на сайте">
+                        <li><span>📚</span> Понятно объяснённая теория</li>
+                        <li><span>🧪</span> Анонимный самотест</li>
+                        <li><span>🌬️</span> Дыхательное упражнение</li>
+                        <li><span>📊</span> Реальные данные исследования</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="container">
+                <header class="section-head">
+                    <span class="section-eyebrow">Глава 1 · Теория</span>
+                    <h2>Что такое эмоциональное выгорание</h2>
+                    <p class="section-lead">
+                        Эмоциональное выгорание — это состояние физического, эмоционального и психического
+                        истощения, возникающее в результате длительного воздействия стрессовых факторов.
+                        В отличие от обычной усталости оно не проходит после выходных и со временем
+                        становится только сильнее.
+                    </p>
+                </header>
+
+                <div class="three-cards">
+                    <article class="info-card">
+                        <div class="info-icon stress">⚡</div>
+                        <h3>Стресс</h3>
+                        <p>
+                            Кратковременная реакция на конкретную ситуацию — контрольную, экзамен,
+                            дедлайн. Помогает мобилизоваться и обычно проходит, когда событие закончилось.
+                        </p>
+                    </article>
+                    <article class="info-card">
+                        <div class="info-icon tired">😴</div>
+                        <h3>Переутомление</h3>
+                        <p>
+                            Накопленная усталость от долгой умственной нагрузки. Уходит после
+                            нормального сна, выходных и переключения внимания.
+                        </p>
+                    </article>
+                    <article class="info-card highlight">
+                        <div class="info-icon burnout">🔥</div>
+                        <h3>Выгорание</h3>
+                        <p>
+                            Глубокое эмоциональное истощение и апатия, которые сохраняются даже после
+                            отдыха. Снижается мотивация, появляется ощущение «я больше не могу».
+                        </p>
+                    </article>
+                </div>
+
+                <div class="callout">
+                    <strong>Почему именно выпускники?</strong>
+                    Учащиеся 10–11 классов одновременно испытывают высокую учебную нагрузку,
+                    давление со стороны родителей и учителей, страх не оправдать ожидания и
+                    дефицит времени на отдых. При этом навыки саморегуляции у большинства
+                    школьников ещё не сформированы.
+                </div>
+            </div>
+        </section>
+
+        <!-- SIGNS -->
+        <section class="section section-alt" id="signs">
+            <div class="container">
+                <header class="section-head">
+                    <span class="section-eyebrow">Самодиагностика</span>
+                    <h2>Признаки выгорания у выпускников</h2>
+                    <p class="section-lead">
+                        Выгорание проявляется на трёх уровнях. Если вы узнаёте у себя несколько
+                        пунктов одновременно — стоит замедлиться и пересмотреть режим.
+                    </p>
+                </header>
+
+                <div class="signs-grid">
+                    <div class="signs-block">
+                        <h3><span class="dot dot-1"></span> Эмоциональные</h3>
+                        <ul>
+                            <li>Постоянная тревога и ощущение, что «ничего не успеваю»</li>
+                            <li>Раздражительность по мелочам</li>
+                            <li>Апатия и безразличие к результатам</li>
+                            <li>Неуверенность в собственных силах</li>
+                        </ul>
+                    </div>
+                    <div class="signs-block">
+                        <h3><span class="dot dot-2"></span> Когнитивные</h3>
+                        <ul>
+                            <li>Трудно сосредоточиться даже на знакомом материале</li>
+                            <li>Память «подводит» — забываешь только что прочитанное</li>
+                            <li>Снижение интереса к любимым предметам</li>
+                            <li>Ощущение, что голова «не варит»</li>
+                        </ul>
+                    </div>
+                    <div class="signs-block">
+                        <h3><span class="dot dot-3"></span> Физические</h3>
+                        <ul>
+                            <li>Хроническая усталость, не проходящая после сна</li>
+                            <li>Головные боли и напряжение в шее/плечах</li>
+                            <li>Нарушение сна: бессонница или сонливость днём</li>
+                            <li>Снижение или, наоборот, переедание</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAUSES -->
+        <section class="section" id="causes">
+            <div class="container">
+                <header class="section-head">
+                    <span class="section-eyebrow">Откуда оно берётся</span>
+                    <h2>Основные причины выгорания во время подготовки к экзаменам</h2>
+                </header>
+                <div class="causes-grid">
+                    <div class="cause"><span>📚</span><p>Чрезмерная учебная нагрузка и большое количество экзаменационных предметов</p></div>
+                    <div class="cause"><span>😟</span><p>Постоянное чувство тревоги и страха неудачи</p></div>
+                    <div class="cause"><span>👨‍👩‍👧</span><p>Давление со стороны родителей и учителей</p></div>
+                    <div class="cause"><span>⏳</span><p>Дефицит времени на отдых, спорт и общение</p></div>
+                    <div class="cause"><span>🌙</span><p>Нерегулярный режим сна, поздние засыпания</p></div>
+                    <div class="cause"><span>🗂️</span><p>Отсутствие чёткого плана подготовки</p></div>
+                    <div class="cause"><span>🤝</span><p>Недостаток психологической поддержки</p></div>
+                    <div class="cause"><span>📱</span><p>Постоянное сравнение себя с другими в соцсетях</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PREVENTION -->
+        <section class="section section-alt" id="prevention">
+            <div class="container">
+                <header class="section-head">
+                    <span class="section-eyebrow">Системный подход</span>
+                    <h2>Профилактика: как не выгореть до экзаменов</h2>
+                    <p class="section-lead">
+                        Эффективнее всего работает не одна «чудо-таблетка», а несколько небольших
+                        привычек, которые поддерживают друг друга.
+                    </p>
+                </header>
+
+                <div class="prevention-grid">
+                    <article class="prev-card">
+                        <h3>🗓️ Планирование подготовки</h3>
+                        <ul>
+                            <li>Составьте недельный план по предметам, а не «учу всё подряд»</li>
+                            <li>Делите большие темы на блоки по 30–60 минут</li>
+                            <li>Включайте в план обязательные перерывы и выходной день</li>
+                            <li>Раз в неделю смотрите, что получилось, и корректируйте план</li>
+                        </ul>
+                    </article>
+
+                    <article class="prev-card">
+                        <h3>🌙 Режим сна и отдыха</h3>
+                        <ul>
+                            <li>Спите 7–8 часов, ложитесь и вставайте примерно в одно время</li>
+                            <li>За час до сна — без телефона и яркого света</li>
+                            <li>После 40–60 минут учёбы — 5–10 минут перерыв (встаньте, подвигайтесь)</li>
+                            <li>Хотя бы один полный выходной без учебников в неделю</li>
+                        </ul>
+                    </article>
+
+                    <article class="prev-card">
+                        <h3>🏃 Тело и движение</h3>
+                        <ul>
+                            <li>20–30 минут активности в день: ходьба, велосипед, зарядка</li>
+                            <li>Простые упражнения для шеи и спины каждые 1–2 часа учёбы</li>
+                            <li>Пейте воду, не заменяйте её энергетиками и сладкой газировкой</li>
+                            <li>Свежий воздух хотя бы раз в день — даже 15 минут помогают</li>
+                        </ul>
+                    </article>
+
+                    <article class="prev-card">
+                        <h3>🧠 Снижение тревоги</h3>
+                        <ul>
+                            <li>Замените мысль «я ничего не сдам» на «что я могу сделать сегодня»</li>
+                            <li>Решайте пробные варианты: чем больше повторений — тем меньше страх</li>
+                            <li>Дыхательные техники и короткая медитация перед сном</li>
+                            <li>Не сравнивайте свой прогресс с одноклассниками — только с собой вчера</li>
+                        </ul>
+                    </article>
+
+                    <article class="prev-card">
+                        <h3>👥 Поддержка</h3>
+                        <ul>
+                            <li>Расскажите близким, какая поддержка вам сейчас нужна</li>
+                            <li>Не оставайтесь один на один со страхом — обсудите его</li>
+                            <li>Если в школе есть психолог — это нормально к нему обратиться</li>
+                            <li>Учитесь с друзьями: совместные разборы тем снижают стресс</li>
+                        </ul>
+                    </article>
+
+                    <article class="prev-card">
+                        <h3>🎯 Реалистичные цели</h3>
+                        <ul>
+                            <li>Ставьте цели на день, а не «выучить всю математику»</li>
+                            <li>Хвалите себя даже за маленький прогресс</li>
+                            <li>Помните: экзамен — это этап, а не приговор на всю жизнь</li>
+                            <li>У вас всегда есть запасной план, даже если кажется иначе</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOOLS / Interactive -->
+        <section class="section" id="tools">
+            <div class="container">
+                <header class="section-head">
+                    <span class="section-eyebrow">Практические техники</span>
+                    <h2>Инструменты, которые можно применять прямо сейчас</h2>
+                </header>
+
+                <div class="tools-grid">
+                    <!-- Breathing -->
+                    <article class="tool-card breathing-card">
+                        <h3>🌬️ Дыхание «4–7–8»</h3>
+                        <p>
+                            Помогает снять острую тревогу за пару минут. Вдох носом на 4 секунды,
+                            задержка на 7, медленный выдох ртом на 8. Достаточно 3–4 циклов.
+                        </p>
+                        <div class="breathing-stage" aria-hidden="true">
+                            <div class="breathing-circle" id="breathCircle">
+                                <span id="breathLabel">Начать</span>
+                            </div>
+                        </div>
+                        <div class="breathing-controls">
+                            <button class="btn btn-primary" id="breathStart">Запустить упражнение</button>
+                            <button class="btn btn-ghost" id="breathStop" disabled>Остановить</button>
+                        </div>
+                        <p class="tool-hint" id="breathHint">Сядьте ровно, расслабьте плечи. Готово? Нажимайте «Запустить».</p>
+                    </article>
+
+                    <!-- Pomodoro -->
+                    <article class="tool-card pomodoro-card">
+                        <h3>⏱️ Помодоро-таймер</h3>
+                        <p>
+                            Учёба интервалами по 25 минут с перерывами по 5 минут уменьшает усталость и
+                            помогает не «утонуть» в одной теме на полдня.
+                        </p>
+                        <div class="pomodoro-display" id="pomoDisplay">25:00</div>
+                        <div class="pomodoro-mode" id="pomoMode">Фокус • 25 минут</div>
+                        <div class="pomodoro-controls">
+                            <button class="btn btn-primary" id="pomoStart">Старт</button>
+                            <button class="btn btn-ghost" id="pomoReset">Сброс</button>
+                            <button class="btn btn-ghost" id="pomoSkip">Дальше</button>
+                        </div>
+                        <p class="tool-hint">Цикл: 25 мин фокус → 5 мин отдых → повтор. После 4 фокусов — длинный перерыв 15 минут.</p>
+                    </article>
+
+                    <!-- Grounding -->
+                    <article class="tool-card grounding-card">
+                        <h3>🪨 Техника «5–4–3–2–1»</h3>
+                        <p>Возвращает в реальность при сильной тревоге. Найдите вокруг:</p>
+                        <ul class="ground-list">
+                            <li><b>5</b> вещей, которые вы <em>видите</em></li>
+                            <li><b>4</b> вещи, которые вы можете <em>потрогать</em></li>
+                            <li><b>3</b> звука, которые вы <em>слышите</em></li>
+                            <li><b>2</b> запаха, которые вы <em>чувствуете</em></li>
+                            <li><b>1</b> вкус во рту</li>
+                        </ul>
+                        <p class="tool-hint">Делайте медленно, проговаривая вслух или мысленно.</p>
+                    </article>
+
+                    <!-- Reframe -->
+                    <article class="tool-card reframe-card">
+                        <h3>💭 Перепиши тревожную мысль</h3>
+                        <p>
+                            Запишите тревожную мысль и переформулируйте её в действие. Это снижает
+                            ощущение беспомощности.
+                        </p>
+                        <label class="visually-hidden" for="reframeInput">Тревожная мысль</label>
+                        <textarea id="reframeInput" placeholder="Например: «Я ничего не сдам, я тупой»"></textarea>
+                        <button class="btn btn-primary" id="reframeBtn">Превратить в шаг</button>
+                        <div class="reframe-output" id="reframeOutput" hidden></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEST -->
+        <section class="section section-alt" id="test">
+            <div class="container">
+                <header class="section-head">
+                    <span class="section-eyebrow">Анонимный самотест</span>
+                    <h2>Проверь, есть ли у тебя признаки выгорания</h2>
+                    <p class="section-lead">
+                        7 коротких вопросов на основе анкеты, которую заполняли 25 выпускников
+                        в рамках исследования. Ответы никуда не отправляются — всё считается прямо в браузере.
+                    </p>
+                </header>
+
+                <div class="test-card" id="testCard">
+                    <div class="test-progress" aria-hidden="true">
+                        <div class="test-progress-bar" id="testProgressBar"></div>
+                    </div>
+                    <div class="test-step-counter" id="testCounter">Вопрос 1 из 7</div>
+
+                    <form id="testForm" novalidate>
+                        <div class="test-step" data-step="1">
+                            <h3>1. Как часто вы чувствуете усталость в период подготовки к экзаменам?</h3>
+                            <div class="test-options" data-q="1">
+                                <label><input type="radio" name="q1" value="2"> Постоянно</label>
+                                <label><input type="radio" name="q1" value="1"> Периодически</label>
+                                <label><input type="radio" name="q1" value="0"> Почти не чувствую</label>
+                            </div>
+                        </div>
+
+                        <div class="test-step" data-step="2" hidden>
+                            <h3>2. Испытываете ли вы тревожность перед экзаменами?</h3>
+                            <div class="test-options" data-q="2">
+                                <label><input type="radio" name="q2" value="2"> Часто/сильно</label>
+                                <label><input type="radio" name="q2" value="1"> Иногда</label>
+                                <label><input type="radio" name="q2" value="0"> Нет</label>
+                            </div>
+                        </div>
+
+                        <div class="test-step" data-step="3" hidden>
+                            <h3>3. Снизился ли ваш интерес к учёбе в течение года?</h3>
+                            <div class="test-options" data-q="3">
+                                <label><input type="radio" name="q3" value="2"> Да, заметно</label>
+                                <label><input type="radio" name="q3" value="1"> Немного</label>
+                                <label><input type="radio" name="q3" value="0"> Нет, мотивация на месте</label>
+                            </div>
+                        </div>
+
+                        <div class="test-step" data-step="4" hidden>
+                            <h3>4. Сколько часов в среднем вы спите в сутки?</h3>
+                            <div class="test-options" data-q="4">
+                                <label><input type="radio" name="q4" value="2"> Меньше 6 часов</label>
+                                <label><input type="radio" name="q4" value="1"> 6–7 часов</label>
+                                <label><input type="radio" name="q4" value="0"> 7–8 часов и больше</label>
+                            </div>
+                        </div>
+
+                        <div class="test-step" data-step="5" hidden>
+                            <h3>5. Есть ли у вас чёткий план подготовки к экзаменам?</h3>
+                            <div class="test-options" data-q="5">
+                                <label><input type="radio" name="q5" value="2"> Нет</label>
+                                <label><input type="radio" name="q5" value="1"> Частично</label>
+                                <label><input type="radio" name="q5" value="0"> Да, чёткий</label>
+                            </div>
+                        </div>
+
+                        <div class="test-step" data-step="6" hidden>
+                            <h3>6. Чувствуете ли вы давление со стороны родителей или учителей?</h3>
+                            <div class="test-options" data-q="6">
+                                <label><input type="radio" name="q6" value="2"> Постоянно</label>
+                                <label><input type="radio" name="q6" value="1"> Иногда</label>
+                                <label><input type="radio" name="q6" value="0"> Нет</label>
+                            </div>
+                        </div>
+
+                        <div class="test-step" data-step="7" hidden>
+                            <h3>7. Используете ли вы способы снижения стресса (спорт, прогулки, хобби, отдых)?</h3>
+                            <div class="test-options" data-q="7">
+                                <label><input type="radio" name="q7" value="2"> Почти нет</label>
+                                <label><input type="radio" name="q7" value="1"> Нерегулярно</label>
+                                <label><input type="radio" name="q7" value="0"> Регулярно</label>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="test-controls">
+                        <button class="btn btn-ghost" id="testBack" disabled>Назад</button>
+                        <button class="btn btn-primary" id="testNext">Дальше</button>
+                    </div>
+
+                    <div class="test-result" id="testResult" hidden>
+                        <h3 id="testResultTitle"></h3>
+                        <div class="test-score-bar"><div class="test-score-fill" id="testScoreFill"></div></div>
+                        <p id="testResultText"></p>
+                        <ul id="testResultTips"></ul>
+                        <div class="test-result-actions">
+                            <button class="btn btn-primary" id="testRestart">Пройти ещё раз</button>
+                            <a href="#tools" class="btn btn-ghost">К техникам самопомощи</a>
+                        </div>
+                        <p class="test-disclaimer">
+                            Этот тест не является медицинской диагностикой. Если усталость,
+                            тревога или апатия мешают учиться и жить — обратитесь к школьному
+                            психологу или специалисту (см. раздел «Помощь»).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- HELP -->
+        <section class="section section-alt" id="help">
+            <div class="container">
+                <header class="section-head">
+                    <span class="section-eyebrow">Если стало тяжело</span>
+                    <h2>Куда можно обратиться за поддержкой</h2>
+                    <p class="section-lead">
+                        Просить помощь — это нормально и сильно. Особенно когда учёба, тревога и
+                        ожидания родителей накрывают одновременно.
+                    </p>
+                </header>
+
+                <div class="help-grid">
+                    <a class="help-card" href="tel:88002000122">
+                        <h3>📞 Детский телефон доверия</h3>
+                        <div class="help-number">8-800-2000-122</div>
+                        <p>Бесплатно, анонимно, круглосуточно. Для детей, подростков и их родителей.</p>
+                    </a>
+                    <div class="help-card">
+                        <h3>🧑‍🏫 Школьный психолог</h3>
+                        <p>В большинстве школ есть психолог. Запись обычно через классного руководителя или напрямую — в кабинете психолога.</p>
+                        <p class="help-meta">Это конфиденциально и не «попадёт в личное дело».</p>
+                    </div>
+                    <div class="help-card">
+                        <h3>👨‍👩‍👧 Родители и близкие</h3>
+                        <p>Скажите им конкретно, какая поддержка нужна: «послушай меня», «не давите с оценками неделю», «помоги составить план».</p>
+                    </div>
+                    <div class="help-card">
+                        <h3>🩺 К врачу</h3>
+                        <p>Если уже несколько недель есть бессонница, головные боли, апатия или панические атаки — это повод обратиться к врачу или психотерапевту.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT PROJECT -->
+        <section class="section" id="project">
+            <div class="container">
+                <header class="section-head">
+                    <span class="section-eyebrow">О проекте</span>
+                    <h2>Профилактика выгорания у выпускников</h2>
+                </header>
+                <div class="project-grid">
+                    <div>
+                        <h3>Цель</h3>
+                        <p>Разработать практические рекомендации по профилактике причин выгорания у выпускников в период подготовки к экзаменам.</p>
+                        <h3>Гипотеза</h3>
+                        <p>Если выпускники будут осведомлены о причинах эмоционального выгорания и освоят практические методы его профилактики, уровень эмоционального напряжения снизится, а эффективность подготовки к экзаменам повысится.</p>
+                    </div>
+                    <div>
+                        <h3>Методы</h3>
+                        <ul class="bare-list">
+                            <li>Анализ научной, психологической и педагогической литературы</li>
+                            <li>Анкетирование учащихся 10–11 классов (25 человек)</li>
+                            <li>Наблюдение за учебной деятельностью выпускников</li>
+                            <li>Обобщение, систематизация и сравнительный анализ</li>
+                            <li>Разработка практических рекомендаций и информационного сайта</li>
+                        </ul>
+                        <h3>Практическая значимость</h3>
+                        <p>Материалы сайта полезны самим выпускникам, классным руководителям, школьным психологам и родителям — для профилактики выгорания и сохранения психоэмоционального здоровья.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <div class="brand brand-light">
+                    <span class="brand-mark" aria-hidden="true">🌿</span>
+                    <span class="brand-text">Без выгорания</span>
+                </div>
+                <p class="footer-author">Максименко Демид</p>
+            </div>
+            <div>
+                <h4>Разделы</h4>
+                <ul class="bare-list small">
+                    <li><a href="#about">О выгорании</a></li>
+                    <li><a href="#signs">Признаки</a></li>
+                    <li><a href="#prevention">Профилактика</a></li>
+                    <li><a href="#tools">Техники</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Поддержка</h4>
+                <ul class="bare-list small">
+                    <li><a href="tel:88002000122">8-800-2000-122 — телефон доверия</a></li>
+                    <li><a href="#help">К кому обратиться</a></li>
+                    <li><a href="#test">Пройти тест</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> Проект «Профилактика выгорания у выпускников в период подготовки к экзаменам». Сайт-продукт по проекту.</p>
+        </div>
+    </footer>
+
+    
+    
+    
+    
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+// ============ Mobile nav toggle ============
+(function () {
+    const toggle = document.getElementById('navToggle');
+    const list = document.getElementById('navList');
+    if (!toggle || !list) return;
+
+    toggle.addEventListener('click', () => {
+        const open = list.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    list.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            list.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+        });
+    });
+})();
+
+// ============ Animated stat counters ============
+(function () {
+    const nums = document.querySelectorAll('.stat-num[data-count]');
+    if (!nums.length || !('IntersectionObserver' in window)) {
+        nums.forEach((el) => (el.textContent = el.dataset.count));
+        return;
+    }
+
+    const animate = (el) => {
+        const target = parseInt(el.dataset.count, 10) || 0;
+        const duration = 1200;
+        const start = performance.now();
+        const step = (now) => {
+            const t = Math.min(1, (now - start) / duration);
+            const value = Math.round(target * (0.5 - 0.5 * Math.cos(Math.PI * t)));
+            el.textContent = value;
+            if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    };
+
+    const obs = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    animate(entry.target);
+                    obs.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.4 }
+    );
+
+    nums.forEach((el) => obs.observe(el));
+})();
+
+// ============ Footer year ============
+(function () {
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+})();
+
+// ============ Active nav link on scroll ============
+(function () {
+    const links = Array.from(document.querySelectorAll('.main-nav a[href^="#"]'));
+    if (!links.length) return;
+    const sections = links
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+    if (!('IntersectionObserver' in window)) return;
+
+    const obs = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const id = '#' + entry.target.id;
+                    links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === id));
+                }
+            });
+        },
+        { rootMargin: '-50% 0px -45% 0px', threshold: 0 }
+    );
+
+    sections.forEach((s) => obs.observe(s));
+})();
+// Self-test logic: 7 questions, each answer worth 0-2 points (max = 14)
+(function () {
+    const card = document.getElementById('testCard');
+    if (!card) return;
+
+    const form = document.getElementById('testForm');
+    const steps = Array.from(card.querySelectorAll('.test-step'));
+    const counter = document.getElementById('testCounter');
+    const progressBar = document.getElementById('testProgressBar');
+    const backBtn = document.getElementById('testBack');
+    const nextBtn = document.getElementById('testNext');
+    const result = document.getElementById('testResult');
+    const resultTitle = document.getElementById('testResultTitle');
+    const resultText = document.getElementById('testResultText');
+    const resultTips = document.getElementById('testResultTips');
+    const scoreFill = document.getElementById('testScoreFill');
+    const restartBtn = document.getElementById('testRestart');
+
+    let current = 0;
+
+    const showStep = (idx) => {
+        steps.forEach((s, i) => {
+            s.hidden = i !== idx;
+        });
+        counter.textContent = `Вопрос ${idx + 1} из ${steps.length}`;
+        progressBar.style.width = `${((idx + 1) / steps.length) * 100}%`;
+        backBtn.disabled = idx === 0;
+        nextBtn.textContent = idx === steps.length - 1 ? 'Показать результат' : 'Дальше';
+    };
+
+    const currentStepValid = () => {
+        const step = steps[current];
+        const inputs = step.querySelectorAll('input[type="radio"]');
+        return Array.from(inputs).some((i) => i.checked);
+    };
+
+    const calculateScore = () => {
+        let score = 0;
+        for (let i = 1; i <= steps.length; i++) {
+            const checked = form.querySelector(`input[name="q${i}"]:checked`);
+            if (checked) score += parseInt(checked.value, 10);
+        }
+        return score;
+    };
+
+    const renderResult = () => {
+        const score = calculateScore();
+        const max = steps.length * 2;
+        const percent = Math.round((score / max) * 100);
+
+        let title;
+        let text;
+        let tips = [];
+
+        if (score <= 4) {
+            title = '🌿 Низкий уровень риска выгорания';
+            text =
+                'Сейчас вы в относительно ресурсном состоянии. Это отличная база для подготовки — постарайтесь сохранить режим, не перегружайте себя резко перед экзаменами.';
+            tips = [
+                'Продолжайте поддерживать сон 7–8 часов и регулярные перерывы',
+                'Раз в неделю проверяйте план подготовки и корректируйте его',
+                'Сохраняйте хобби и общение — это ресурс, а не «отвлечение от учёбы»',
+            ];
+        } else if (score <= 9) {
+            title = '⚠️ Средний уровень — есть признаки переутомления';
+            text =
+                'У вас уже накопилась усталость и тревога. Если ничего не менять, это может перейти в выгорание. Хорошая новость: на этом этапе помогают простые шаги.';
+            tips = [
+                'Проверьте режим сна — главное не количество, а регулярность',
+                'Делите подготовку на 25–60-минутные блоки с короткими перерывами',
+                'Каждый день включайте 10–20 минут движения или прогулки',
+                'Используйте дыхательное упражнение «4–7–8» перед сложной темой',
+                'Поговорите с близкими о своих ощущениях — не оставайтесь один на один',
+            ];
+        } else {
+            title = '🚨 Высокий уровень риска выгорания';
+            text =
+                'Симптомы выраженные: постоянная усталость, тревога, недосып, давление. Сейчас важно не «дотерпеть до экзамена», а восстанавливать ресурс — иначе результат будет только хуже.';
+            tips = [
+                'Снизьте нагрузку: один полный выходной в неделю — обязателен',
+                'Восстановите сон в первую очередь (7–8 часов, ложиться раньше)',
+                'Расскажите родителям, какая поддержка вам нужна сейчас',
+                'Поговорите со школьным психологом — это конфиденциально',
+                'Если есть бессонница, апатия или панические атаки — обратитесь к специалисту',
+                'Запомните номер: 8-800-2000-122 — детский телефон доверия (бесплатно, анонимно)',
+            ];
+        }
+
+        resultTitle.textContent = title;
+        resultText.textContent = text;
+        resultTips.innerHTML = tips.map((t) => `<li>${t}</li>`).join('');
+        scoreFill.style.width = `${percent}%`;
+
+        steps.forEach((s) => (s.hidden = true));
+        backBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+        counter.style.display = 'none';
+        result.hidden = false;
+    };
+
+    nextBtn.addEventListener('click', () => {
+        if (!currentStepValid()) {
+            const step = steps[current];
+            step.classList.add('shake');
+            setTimeout(() => step.classList.remove('shake'), 400);
+            return;
+        }
+        if (current === steps.length - 1) {
+            renderResult();
+            return;
+        }
+        current += 1;
+        showStep(current);
+    });
+
+    backBtn.addEventListener('click', () => {
+        if (current === 0) return;
+        current -= 1;
+        showStep(current);
+    });
+
+    restartBtn.addEventListener('click', () => {
+        form.reset();
+        current = 0;
+        result.hidden = true;
+        backBtn.style.display = '';
+        nextBtn.style.display = '';
+        counter.style.display = '';
+        showStep(0);
+        document.getElementById('test').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    showStep(0);
+})();
+// ============ Breathing 4-7-8 ============
+(function () {
+    const circle = document.getElementById('breathCircle');
+    const label = document.getElementById('breathLabel');
+    const startBtn = document.getElementById('breathStart');
+    const stopBtn = document.getElementById('breathStop');
+    const hint = document.getElementById('breathHint');
+    if (!circle) return;
+
+    let timer = null;
+    let phaseTimer = null;
+    let cycle = 0;
+    const TOTAL_CYCLES = 4;
+
+    const phases = [
+        { name: 'inhale', text: 'Вдох', secs: 4 },
+        { name: 'hold', text: 'Задержка', secs: 7 },
+        { name: 'exhale', text: 'Выдох', secs: 8 },
+    ];
+
+    const setPhase = (phase, secsLeft) => {
+        circle.classList.remove('inhale', 'hold', 'exhale');
+        circle.classList.add(phase.name);
+        label.textContent = `${phase.text} ${secsLeft}`;
+    };
+
+    const runPhase = (idx, onComplete) => {
+        const phase = phases[idx];
+        let left = phase.secs;
+        setPhase(phase, left);
+        phaseTimer = setInterval(() => {
+            left -= 1;
+            if (left <= 0) {
+                clearInterval(phaseTimer);
+                onComplete();
+            } else {
+                setPhase(phase, left);
+            }
+        }, 1000);
+    };
+
+    const runCycle = () => {
+        if (cycle >= TOTAL_CYCLES) {
+            stop(true);
+            return;
+        }
+        cycle += 1;
+        hint.textContent = `Цикл ${cycle} из ${TOTAL_CYCLES}. Дышите спокойно, не форсируйте.`;
+        runPhase(0, () => runPhase(1, () => runPhase(2, runCycle)));
+    };
+
+    const stop = (finished) => {
+        if (timer) clearTimeout(timer);
+        if (phaseTimer) clearInterval(phaseTimer);
+        timer = null;
+        phaseTimer = null;
+        cycle = 0;
+        circle.classList.remove('inhale', 'hold', 'exhale');
+        label.textContent = finished ? 'Готово 🌿' : 'Начать';
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        if (finished) {
+            hint.textContent = 'Готово. Если тревога ещё высокая — повторите ещё один подход.';
+        } else {
+            hint.textContent = 'Сядьте ровно, расслабьте плечи. Готово? Нажимайте «Запустить».';
+        }
+    };
+
+    startBtn.addEventListener('click', () => {
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        cycle = 0;
+        runCycle();
+    });
+
+    stopBtn.addEventListener('click', () => stop(false));
+})();
+
+// ============ Pomodoro ============
+(function () {
+    const display = document.getElementById('pomoDisplay');
+    const mode = document.getElementById('pomoMode');
+    const startBtn = document.getElementById('pomoStart');
+    const resetBtn = document.getElementById('pomoReset');
+    const skipBtn = document.getElementById('pomoSkip');
+    if (!display) return;
+
+    const FOCUS = 25 * 60;
+    const SHORT = 5 * 60;
+    const LONG = 15 * 60;
+
+    let phase = 'focus'; // 'focus' | 'short' | 'long'
+    let secondsLeft = FOCUS;
+    let running = false;
+    let interval = null;
+    let pomodoros = 0;
+
+    const fmt = (s) => {
+        const m = Math.floor(s / 60).toString().padStart(2, '0');
+        const sec = (s % 60).toString().padStart(2, '0');
+        return `${m}:${sec}`;
+    };
+
+    const setMode = (text) => (mode.textContent = text);
+
+    const renderPhase = () => {
+        if (phase === 'focus') {
+            secondsLeft = FOCUS;
+            setMode('Фокус • 25 минут');
+        } else if (phase === 'short') {
+            secondsLeft = SHORT;
+            setMode('Короткий перерыв • 5 минут');
+        } else {
+            secondsLeft = LONG;
+            setMode('Длинный перерыв • 15 минут');
+        }
+        display.textContent = fmt(secondsLeft);
+    };
+
+    const nextPhase = () => {
+        if (phase === 'focus') {
+            pomodoros += 1;
+            phase = pomodoros % 4 === 0 ? 'long' : 'short';
+        } else {
+            phase = 'focus';
+        }
+        renderPhase();
+    };
+
+    const tick = () => {
+        secondsLeft -= 1;
+        if (secondsLeft < 0) {
+            stop();
+            try {
+                document.title = '⏰ Время! ' + (phase === 'focus' ? 'Перерыв' : 'Фокус');
+                setTimeout(() => (document.title = document.title.replace(/^⏰ [^•]+• ?/, '')), 4000);
+            } catch (e) {}
+            nextPhase();
+            start();
+            return;
+        }
+        display.textContent = fmt(secondsLeft);
+    };
+
+    const start = () => {
+        if (running) return;
+        running = true;
+        startBtn.textContent = 'Пауза';
+        interval = setInterval(tick, 1000);
+    };
+
+    const stop = () => {
+        running = false;
+        startBtn.textContent = 'Старт';
+        if (interval) clearInterval(interval);
+        interval = null;
+    };
+
+    startBtn.addEventListener('click', () => {
+        if (running) stop();
+        else start();
+    });
+    resetBtn.addEventListener('click', () => {
+        stop();
+        phase = 'focus';
+        pomodoros = 0;
+        renderPhase();
+    });
+    skipBtn.addEventListener('click', () => {
+        stop();
+        nextPhase();
+    });
+
+    renderPhase();
+})();
+
+// ============ Reframe ============
+(function () {
+    const input = document.getElementById('reframeInput');
+    const btn = document.getElementById('reframeBtn');
+    const output = document.getElementById('reframeOutput');
+    if (!input) return;
+
+    const tips = [
+        'Что я могу сделать в ближайшие 30 минут, чтобы немного приблизиться к цели?',
+        'Какая одна тема меня больше всего пугает? Открою учебник на этой странице и прочитаю первый абзац.',
+        'Кому я могу написать с вопросом по этой теме (учитель, репетитор, одноклассник)?',
+        'Какой результат я считаю «достаточным» для себя? (не «идеальный», а реалистичный)',
+        'На что я опираюсь, когда мне страшно: какие свои сильные стороны я знаю?',
+    ];
+
+    btn.addEventListener('click', () => {
+        const value = input.value.trim();
+        if (!value) {
+            input.focus();
+            input.placeholder = 'Сначала запишите тревожную мысль';
+            return;
+        }
+        const tip = tips[Math.floor(Math.random() * tips.length)];
+        output.innerHTML = `
+            <strong>Вместо тревоги — конкретный шаг:</strong>
+            <p style="margin:6px 0 0;">${tip}</p>
+            <p style="margin:8px 0 0; color:#3c5d4a;">Маленькое действие важнее идеального плана. Сделайте только этот шаг — дальше будет легче.</p>
+        `;
+        output.hidden = false;
+    });
+})();
+// Research charts (Chart.js)
+(function () {
+    if (typeof Chart === 'undefined') return;
+
+    Chart.defaults.font.family = "'Manrope', system-ui, sans-serif";
+    Chart.defaults.color = '#5a6072';
+    Chart.defaults.font.size = 12;
+
+    const palette = {
+        red: '#e26d6d',
+        amber: '#f0a85c',
+        green: '#52c08e',
+        blue: '#5b8def',
+        teal: '#54bdb5',
+        violet: '#9b87f5',
+    };
+
+    const baseDoughnut = (ctx, data) =>
+        new Chart(ctx, {
+            type: 'doughnut',
+            data,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '62%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            boxWidth: 12,
+                            boxHeight: 12,
+                            padding: 14,
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                        },
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => `${ctx.label}: ${ctx.parsed}%`,
+                        },
+                    },
+                },
+            },
+        });
+
+    const baseBar = (ctx, data, opts = {}) =>
+        new Chart(ctx, {
+            type: 'bar',
+            data,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: opts.horizontal ? 'y' : 'x',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => `${ctx.parsed[opts.horizontal ? 'x' : 'y']}%`,
+                        },
+                    },
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(0,0,0,0.04)' },
+                        ticks: { callback: (v) => v + (opts.horizontal ? '%' : '%') },
+                        beginAtZero: true,
+                        max: opts.horizontal ? 100 : undefined,
+                    },
+                    y: {
+                        grid: { color: 'rgba(0,0,0,0.04)' },
+                        ticks: { callback: (v) => v + (opts.horizontal ? '' : '%') },
+                        beginAtZero: true,
+                        max: opts.horizontal ? undefined : 100,
+                    },
+                },
+            },
+        });
+
+    const safeCtx = (id) => {
+        const el = document.getElementById(id);
+        return el ? el.getContext('2d') : null;
+    };
+
+    // 1. Усталость
+    {
+        const ctx = safeCtx('chartFatigue');
+        if (ctx)
+            baseDoughnut(ctx, {
+                labels: ['Постоянно', 'Периодически', 'Почти не чувствую'],
+                datasets: [
+                    {
+                        data: [52, 36, 12],
+                        backgroundColor: [palette.red, palette.amber, palette.green],
+                        borderWidth: 0,
+                    },
+                ],
+            });
+    }
+
+    // 2. Тревожность
+    {
+        const ctx = safeCtx('chartAnxiety');
+        if (ctx)
+            baseDoughnut(ctx, {
+                labels: ['Часто/сильно', 'Иногда', 'Нет'],
+                datasets: [
+                    {
+                        data: [60, 32, 8],
+                        backgroundColor: [palette.red, palette.amber, palette.green],
+                        borderWidth: 0,
+                    },
+                ],
+            });
+    }
+
+    // 3. Интерес
+    {
+        const ctx = safeCtx('chartInterest');
+        if (ctx)
+            baseDoughnut(ctx, {
+                labels: ['Заметно снизился', 'Немного снизился', 'Без изменений'],
+                datasets: [
+                    {
+                        data: [44, 36, 20],
+                        backgroundColor: [palette.red, palette.amber, palette.green],
+                        borderWidth: 0,
+                    },
+                ],
+            });
+    }
+
+    // 4. Сон
+    {
+        const ctx = safeCtx('chartSleep');
+        if (ctx)
+            baseBar(
+                ctx,
+                {
+                    labels: ['Меньше 6 ч', '6–7 ч', '7–8 ч', 'Больше 8 ч'],
+                    datasets: [
+                        {
+                            data: [56, 28, 12, 4],
+                            backgroundColor: [palette.red, palette.amber, palette.teal, palette.green],
+                            borderRadius: 8,
+                            borderSkipped: false,
+                            barThickness: 32,
+                        },
+                    ],
+                },
+                {}
+            );
+    }
+
+    // 5. План
+    {
+        const ctx = safeCtx('chartPlan');
+        if (ctx)
+            baseDoughnut(ctx, {
+                labels: ['Чёткий план', 'Частично', 'Нет плана'],
+                datasets: [
+                    {
+                        data: [28, 56, 16],
+                        backgroundColor: [palette.green, palette.amber, palette.red],
+                        borderWidth: 0,
+                    },
+                ],
+            });
+    }
+
+    // 6. Способы снижения стресса
+    {
+        const ctx = safeCtx('chartStress');
+        if (ctx)
+            baseBar(
+                ctx,
+                {
+                    labels: ['Регулярно', 'Нерегулярно', 'Почти не использую'],
+                    datasets: [
+                        {
+                            data: [48, 36, 16],
+                            backgroundColor: [palette.green, palette.amber, palette.red],
+                            borderRadius: 8,
+                            borderSkipped: false,
+                        },
+                    ],
+                },
+                { horizontal: true }
+            );
+    }
+})();
+    </script>
+</body>
+</html>
